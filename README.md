@@ -18,8 +18,8 @@
 Production-ready **TypeScript Model Context Protocol (MCP) server** for **Seedream 6.0 / Seedream 6** on BeatAPI (`POST /v1/images/tasks`, default model `seedream-5.5`). Supports both **stdio** (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Glama) and **Streamable HTTP** (`/mcp`) with built-in `Idempotency-Key` protection, local file uploads via `POST /v1/files`, and zero-key offline pricing inspection.
 
 - **Model Page & Docs:** [beatapi.io/seedream-5-5-api](https://beatapi.io/seedream-5-5-api)
-- **66+ Verified Prompt Gallery (EN/ZH/JA):** [beatapi.io/seedream-5-5-prompts](https://beatapi.io/seedream-5-5-prompts)
-- **Official Launch & SDK 3.8.0 Guide:** [What Is Seedream 5.5? Capabilities, Layer Decomposition & Benchmarks](https://beatapi.io/blog/what-is-seedream-5-5)
+- **Verified Prompt Gallery:** [beatapi.io/seedream-5-5-prompts](https://beatapi.io/seedream-5-5-prompts)
+- **In-Depth Guide & Benchmarks:** [What Is Seedream 5.5? Capabilities, Layer Decomposition & Benchmarks](https://beatapi.io/blog/what-is-seedream-5-5)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
@@ -63,8 +63,8 @@ Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-
 
 | Tool | BeatAPI Endpoint | Description |
 | --- | --- | --- |
-| `seedream6_generate_image` | `POST /v1/images/tasks` | Generate 1K, 2K, or 4K PNG/JPEG images from text across 11 aspect ratios. |
-| `seedream6_edit_image` | `POST /v1/images/tasks` | Edit, relight, or remix 1 to 10 reference images in 1K–4K resolution. |
+| `seedream6_generate_image` | `POST /v1/images/tasks` | Generate 1K/1.5K/2K images from text across 9 aspect ratios. |
+| `seedream6_edit_image` | `POST /v1/images/tasks` | Edit, decompose into transparent PNG layers, or remix 1 to 10 reference images in 1K–2K resolution. |
 | `seedream6_get_task` | `GET /v1/tasks/{task_id}` | Fetch task status, usage receipt, and final image URL (optional `wait_until_done`). |
 | `seedream6_upload_file` | `POST /v1/files` | Upload a local PNG/JPEG/WebP file (≤50 MB) and receive a public HTTPS URL. |
 | `seedream6_pricing_and_specs` | *(offline, zero-key)* | Inspect live BeatAPI `seedream-5.5` specs, watchlist status, and verified per-image rates. |
@@ -80,7 +80,7 @@ Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-
   "mcpServers": {
     "seedream-6": {
       "command": "npx",
-      "args": ["-y", "github:BeatAPI/seedream-6-mcp"],
+      "args": ["-y", "@beatapi/seedream-6-mcp"],
       "env": {
         "BEATAPI_API_KEY": "sk-your-beatapi-key"
       }
@@ -92,7 +92,7 @@ Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-
 ### 2. Claude Code CLI
 
 ```bash
-claude mcp add seedream-6 -e BEATAPI_API_KEY=sk-your-beatapi-key -- npx -y github:BeatAPI/seedream-6-mcp
+claude mcp add seedream-6 -e BEATAPI_API_KEY=sk-your-beatapi-key -- npx -y @beatapi/seedream-6-mcp
 ```
 
 ### 3. Run Locally from Source (stdio & Streamable HTTP)
