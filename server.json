@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BeatAPI/seedream-6-mcp",
+  "title": "Seedream 6 & 5.5 Image MCP — BeatAPI",
+  "description": "Seedream 6 MCP on BeatAPI: live Seedream 5.5 & Beta ($0.0149-$0.0264, 10 refs, PNG layers).",
+  "websiteUrl": "https://beatapi.io/seedream-5-5-api",
+  "icons": [
+    {
+      "src": "https://beatapi.io/logo-light.png",
+      "mimeType": "image/png",
+      "theme": "light"
+    },
+    {
+      "src": "https://beatapi.io/logo-dark.png",
+      "mimeType": "image/png",
+      "theme": "dark"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/BeatAPI/seedream-6-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://beatapi.io/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <BEATAPI_API_KEY> from https://beatapi.io/dashboard/apikeys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

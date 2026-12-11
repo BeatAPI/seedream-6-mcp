@@ -1,0 +1,71 @@
+{
+  "name": "@beatapi/seedream-6-mcp",
+  "version": "1.0.0",
+  "description": "BeatAPI MCP server for Seedream 6: Seedream 6 watchlist integration running today on BeatAPI live Seedream 5.5 & Beta (from $0.0149/img, 25% off BytePlus, 10 refs & transparent PNG layers).",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "seedream-6-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "test": "npm run build && node --test test/server.test.mjs",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "seedream-6",
+    "seedream-6-0",
+    "seedream-6-api",
+    "seedream-5-5",
+    "seedream",
+    "bytedance",
+    "ai-image",
+    "ai-image-generation",
+    "text-to-image",
+    "image-to-image",
+    "image-editing",
+    "image-layers",
+    "image-api",
+    "generative-ai",
+    "beatapi",
+    "seedream-6-mcp",
+    "mcp",
+    "mcp-server",
+    "mcp-tools",
+    "model-context-protocol"
+  ],
+  "author": "BeatAPI <support@beatapi.io>",
+  "license": "MIT",
+  "homepage": "https://beatapi.io/seedream-5-5-api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeatAPI/seedream-6-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BeatAPI/seedream-6-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.BeatAPI/seedream-6-mcp"
+}

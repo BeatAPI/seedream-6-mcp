@@ -1,0 +1,17 @@
+{
+  "name": "seedream-6-mcp",
+  "description": "BeatAPI MCP server for Seedream 6 (seedream-5.5) in Cursor, Claude, Windsurf, and any MCP client.",
+  "version": "1.1.0",
+  "author": {
+    "name": "BeatAPI",
+    "url": "https://beatapi.io"
+  },
+  "homepage": "https://beatapi.io/seedream-5-5-api",
+  "repository": "https://github.com/BeatAPI/seedream-6-mcp",
+  "license": "MIT",
+  "categories": [
+    "AI",
+    "Image Generation",
+    "MCP"
+  ]
+}

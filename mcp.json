@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "seedream-6": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:BeatAPI/seedream-6-mcp"
+      ],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}

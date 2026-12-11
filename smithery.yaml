@@ -1,0 +1,28 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiKey
+    properties:
+      apiKey:
+        type: string
+        title: BeatAPI API Key
+        description: Your BeatAPI API key from https://beatapi.io/dashboard/apikeys
+        format: password
+      model:
+        type: string
+        title: BeatAPI Model ID
+        description: Live BeatAPI model ID (defaults to seedream-5.5)
+        default: seedream-5.5
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        BEATAPI_API_KEY: config.apiKey,
+        ...(config.model ? { BEATAPI_MODEL: config.model } : {})
+      }
+    })
+  exampleConfig:
+    apiKey: "sk-your-beatapi-key"

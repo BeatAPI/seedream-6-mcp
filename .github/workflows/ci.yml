@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: docker build -t beatapi-mcp-test .
+      - run: test "$(docker run --rm --entrypoint id beatapi-mcp-test -u)" != 0
+      - name: Check container health
+        run: |
+          docker run --name beatapi-mcp-smoke -d -p 127.0.0.1:8000:8000 -e MCP_TRANSPORT=http beatapi-mcp-test
+          curl --fail --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:8000/health
